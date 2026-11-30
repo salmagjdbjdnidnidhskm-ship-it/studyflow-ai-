@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StudyFlow AI - مساعد المذاكرة الذكي</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6fb;
+      color: #1e293b;
+      margin: 0;
+      padding: 24px;
+    }
+    .container {
+      max-width: 720px;
+      margin: auto;
+      background: #ffffff;
+      padding: 24px;
+      border-radius: 12px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+    }
+    h1 {
+      margin-top: 0;
+      color: #2563eb;
+    }
+    textarea {
+      width: 100%;
+      height: 160px;
+      padding: 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 15px;
+      box-sizing: border-box;
+      margin-bottom: 16px;
+    }
+    button {
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 15px;
+      cursor: pointer;
+      margin-left: 8px;
+    }
+    .output {
+      margin-top: 20px;
+      padding: 16px;
+      background: #f8fafc;
+      border-radius: 8px;
+      border: 1px solid #e2e8f0;
+      white-space: pre-line;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>StudyFlow AI</h1>
+    <p>اكتبي نص المحاضرة هنا عشان نجهز الملخص والاختبار القصير.</p>
+    <textarea id="lectureInput" placeholder="الصقي نص المحاضرة هنا..."></textarea>
+    <button onclick="summarizeLecture()">تلخيص المحاضرة</button>
+    <button onclick="generateQuiz()">توليد اختبار</button>
+    <div id="resultBox" class="output">النتيجة هتظهر هنا...</div>
+  </div>
+
+  <script>
+    function summarizeLecture() {
+      const text = document.getElementById("lectureInput").value.trim();
+      const box = document.getElementById("resultBox");
+      if (!text) {
+        box.textContent = "من فضلك اكتبي نص المحاضرة الأول.";
+        return;
+      }
+      box.textContent = "ملخص مبدئي للمحاضرة:\n• الفكرة الرئيسية مستخرجة من النص المدخل.\n• جاهز للربط مع الذكاء الاصطناعي.";
+    }
+
+    function generateQuiz() {
+      const text = document.getElementById("lectureInput").value.trim();
+      const box = document.getElementById("resultBox");
+      if (!text) {
+        box.textContent = "من فضلك اكتبي نص المحاضرة الأول لتوليد الأسئلة.";
+        return;
+      }
+      box.textContent = "سؤال تدريبي مبدئي:\n1. ما الفكرة الأساسية التي تناولتها المحاضرة؟";
+    }
+  </script>
+</body>
+</html>
